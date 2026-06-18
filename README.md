@@ -28,6 +28,10 @@ python "Ahorcado Python.py"
 4. Cada error reduce la cantidad de intentos disponibles.
 5. El juego termina cuando se descubre la palabra o se agotan los intentos.
 
+## Herramienta de documentación automática
+
+Se investigó la herramienta Sphinx para Python, la cual permite generar documentación automáticamente a partir de los docstrings incluidos en el código fuente.
+
 ## Estructura del Proyecto
 
 ```text
