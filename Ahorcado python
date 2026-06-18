@@ -1,0 +1,44 @@
+"""
+Juego del Ahorcado en Python
+
+Autor: Santiago Ruiz
+Fecha: Junio 2026
+Curso: Introducción a la computación
+"""
+
+import random
+
+#Lista de palabras aleatorias disponibles para el juego del ahorcado
+palabras = ["python", "programacion", "computadora", "algoritmo", "laptop"]
+#Selecciona una palabra aleatoria de la lista y crea una representación oculta de la palabra con guiones bajos
+palabra = random.choice(palabras)
+oculta = ["_"] * len(palabra)
+
+#Cantidad de intentos permitidos para adivinar la palabra
+intentos = 6
+
+print("¡Bienvenido al juego del ahorcado!")
+
+#El ciclo principal del juego continúa hasta que el jugador adivine la palabra o se quede sin intentos
+while intentos > 0 and "_" in oculta:
+    print("\nPalabra: " + " ".join(oculta))
+    print(f"Intentos restantes: {intentos}")
+    #Solicita al jugador que ingrese una letra y la convierte a minúscula para facilitar la comparación
+    letra = input("Ingresa una letra: ").lower()
+
+    #Verifica si la letra ingresada está en la palabra oculta. Si es así, actualiza la representación oculta con la letra correcta
+    if letra in palabra:
+        for i in range(len(palabra)):
+            if palabra[i] == letra:
+                oculta[i] = letra
+        print("¡Correcto!")
+    else:
+        #Si la letra no está en la palabra, se resta un intento y se muestra un mensaje de error.
+        intentos -= 1
+        print("¡Incorrecto!")
+
+#Determina si el jugador ha ganado o perdido al finalizar el ciclo
+if "_" not in oculta:
+    print(f"¡Felicidades! Has adivinado la palabra: {palabra}")  
+else:
+    print(f"¡Has perdido! La palabra era: {palabra}")
